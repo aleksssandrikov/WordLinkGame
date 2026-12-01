@@ -1,0 +1,19 @@
+:root {
+  --color-bg: #1C4D2D;
+  --color-bg-dark: #0F2B19;
+  --color-black: #262626;
+  --color-white: white;
+  --color-gray: #7F7F7F;
+  --color-button: #819C7D;
+  --color-button-light: #D9DFD3;
+  --color-accent: #D3763F;
+  --color-accent-light: #DE9D6C;
+  --color-light-alt: #F0C9BD;
+  
+  --color-yellow: #FEC245;
+  --color-green: #81C382;
+  --color-green-alt: #81C382;
+  --color-red: #D33F52;
+  --color-blue: #3F7DBD;
+  --color-blue-alt: #81C2C3;
+}
