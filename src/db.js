@@ -10,16 +10,28 @@
 
 // module.exports = pool;
 
-const { PGlite } = require('@electric-sql/pglite');
+// const { PGlite } = require('@electric-sql/pglite');
+// const path = require('path');
+
+// const db = new PGlite(path.join(__dirname, 'localdb'));
+
+// const pool = {
+//   query: (sql, params) => db.query(sql, params),
+//   end: () => db.close(),
+// };
+
+// module.exports = pool;
+// module.exports.db = db;
+
+// db.js
+const Database = require('better-sqlite3');
 const path = require('path');
 
-const db = new PGlite(path.join(__dirname, 'localdb'));
+// Создаём или открываем файл базы данных
+const db = new Database(path.join(__dirname, 'nouns.db'));
 
-const pool = {
-  query: (sql, params) => db.query(sql, params),
-  end: () => db.close(),
-};
+// Включаем WAL-режим для лучшей производительности (рекомендуется)
+db.pragma('journal_mode = WAL');
 
-module.exports = pool;
-module.exports.db = db;
+module.exports = db;
 

@@ -1,4 +1,5 @@
-const pool = require('./db');
+// const pool = require('./db');
+const db = require('./db');
 
 const caches = new Map();
 
@@ -9,16 +10,20 @@ async function loadCache(mode) {
     console.log('▶️ Собираюсь сделать запрос...');
 
     try {
-        const result = await Promise.race([
-            pool.query(`SELECT lemma, is_well_known FROM nouns WHERE word_length = $1`, [mode]),
-            new Promise((_, reject) => 
-                setTimeout(() => reject(new Error('Запрос не выполнился за 15 секунд')), 15000))
-        ]);
+        const rows = db.prepare(
+            `SELECT lemma, is_well_known FROM nouns WHERE word_length = ?`
+        ).all(mode)
 
-        console.log(`▶️ Запрос выполнен за ${Date.now() - start} мс, строк: ${result.rows.length}`);
+        // const result = await Promise.race([
+        //     pool.query(`SELECT lemma, is_well_known FROM nouns WHERE word_length = $1`, [mode]),
+        //     new Promise((_, reject) => 
+        //         setTimeout(() => reject(new Error('Запрос не выполнился за 15 секунд')), 15000))
+        // ]);
 
-        const words = new Set(result.rows.map(r => r.lemma));
-        const common_words = new Set(result.rows.filter(r => r.is_well_known).map(r => r.lemma));
+        console.log(`▶️ Запрос выполнен за ${Date.now() - start} мс, строк: ${rows.length}`);
+
+        const words = new Set(rows.map(r => r.lemma));
+        const common_words = new Set(rows.filter(r => r.is_well_known).map(r => r.lemma));
         caches.set(mode, { words, common_words });
 
         console.log(`Словарь загружен: ${words.size} слов (длина ${mode}) за ${Date.now() - start} мс`);
