@@ -479,6 +479,7 @@ class UI {
             console.log("room created!")
             this.currentRoom = resp.room;
             this.waitingTextElement.textContent = "Запускаем игру..."
+            this.btnStartGameElement.classList.add('hidden');
             this.renderRoom()
             emitStartGame(this.currentRoom.code);
         });
@@ -527,6 +528,16 @@ class UI {
         onError(({ message }) => {
             this.showError(message);
         });
+
+        onPlayersUpdated((players) => {
+            console.log(players);
+            const playersCount = players.length || 0;
+            this.waitingTextElement.textContent = `Игроков подключено: ${playersCount}`;
+
+            if (playersCount > 1) {
+                this.btnStartGameElement.classList.remove("hidden");
+            }
+        })
     }
 }
 

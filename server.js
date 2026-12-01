@@ -26,7 +26,7 @@ app.use(express.static('public'));
 async function start() {
     try {
         server.listen(PORT, () => {
-            console.log(`Сервер запущен на http://192.168.0.110:${PORT}`);
+            console.log(`Сервер запущен!`);
         });
     } catch (err) {
         console.error('Не удалось запустить сервер:', err);

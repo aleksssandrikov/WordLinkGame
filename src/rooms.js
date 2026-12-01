@@ -47,7 +47,7 @@ function getRoom(code) {
 function joinRoom(code, socketId, name) {
   const room = rooms.get(code);
   if (!room) return { error: 'Комната не найдена' };
-  if (room.state !== 'waiting') return { error: 'Игра уже началась' };
+  // if (room.state !== 'waiting') return { error: 'Игра уже началась' };
   if (room.players.some(p => p.socketId === socketId)) {
     return { error: 'Ты уже в этой комнате' };
   }
